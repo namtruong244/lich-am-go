@@ -46,3 +46,15 @@ func TestMidAutumnIsOnlyInRegularMonth(t *testing.T) {
 		}
 	}
 }
+
+func TestCalendarArrowsAtSupportedYearLimits(t *testing.T) {
+	for _, tc := range []struct {
+		path, forbidden string
+	}{{"/?year=1900&month=1", "year=1899"}, {"/?year=2100&month=12", "year=2101"}} {
+		w := httptest.NewRecorder()
+		calendarHandler(w, httptest.NewRequest(http.MethodGet, tc.path, nil))
+		if strings.Contains(w.Body.String(), tc.forbidden) {
+			t.Errorf("%s: invalid navigation link %q", tc.path, tc.forbidden)
+		}
+	}
+}

@@ -19,8 +19,9 @@
     .year { color:var(--red); }
     .subheading { margin:14px 0 0; color:var(--muted); font-size:14px; }
     .controls { display:flex; align-items:center; gap:8px; padding-bottom:4px; white-space:nowrap; }
-    .controls a { display:inline-flex; align-items:center; justify-content:center; min-height:39px; text-decoration:none; border:1px solid #d9d7cc; border-radius:8px; background:var(--paper); color:var(--ink); font-size:13px; }
+    .controls a, .controls span { display:inline-flex; align-items:center; justify-content:center; min-height:39px; text-decoration:none; border:1px solid #d9d7cc; border-radius:8px; background:var(--paper); color:var(--ink); font-size:13px; }
     .controls a:hover, .controls a:focus-visible { border-color:var(--red); color:var(--red); }
+    .controls span[aria-disabled] { opacity:.35; cursor:default; }
     .arrow { width:39px; font-size:22px!important; line-height:1; }
     .today-link { padding:0 14px; font-weight:600; }
     .calendar { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; border:1px solid var(--line); border-radius:13px; overflow:hidden; background:var(--paper); box-shadow:0 10px 35px #554c3810; }
@@ -67,9 +68,9 @@
         <p class="subheading">Ngày đầu tháng: {{.LunarStart.Day}}/{{.LunarStart.Month}} âm lịch{{if .LunarStart.Leap}} (tháng nhuận){{end}}</p>
       </div>
       <nav class="controls" aria-label="Chuyển tháng">
-        <a class="arrow" href="{{.Prev}}" aria-label="Tháng trước">‹</a>
+        {{if .Prev}}<a class="arrow" href="{{.Prev}}" aria-label="Tháng trước">‹</a>{{else}}<span class="arrow" aria-label="Không có tháng trước" aria-disabled="true">‹</span>{{end}}
         <a class="today-link" href="{{.TodayURL}}">Hôm nay</a>
-        <a class="arrow" href="{{.Next}}" aria-label="Tháng sau">›</a>
+        {{if .Next}}<a class="arrow" href="{{.Next}}" aria-label="Tháng sau">›</a>{{else}}<span class="arrow" aria-label="Không có tháng sau" aria-disabled="true">›</span>{{end}}
       </nav>
     </section>
     <table class="calendar" aria-label="Lịch tháng {{.Month}} năm {{.Year}}">

@@ -76,6 +76,12 @@ func calendarHandler(w http.ResponseWriter, r *http.Request) {
 		TodayURL:   monthURL(now.Year(), int(now.Month())),
 		LunarStart: solarToLunar(1, month, year),
 	}
+	if year == 1900 && month == 1 {
+		page.Prev = ""
+	}
+	if year == 2100 && month == 12 {
+		page.Next = ""
+	}
 	for day := 1; day <= last.Day(); day++ {
 		lunar := solarToLunar(day, month, year)
 		special := ""
