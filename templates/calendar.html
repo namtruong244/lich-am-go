@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e9">
+  <title>Lịch âm tháng {{.Month}}/{{.Year}}</title>
+  <style>
+    :root { color-scheme: light; --ink:#222c2c; --muted:#78817d; --red:#ac433c; --paper:#fffdf8; --line:#e9e5db; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:#f6f2e9; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    .shell { max-width:970px; margin:0 auto; padding:56px 28px 80px; }
+    .masthead { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #d8d6cd; padding-bottom:19px; }
+    .brand { font-size:12px; font-weight:750; letter-spacing:.2em; text-transform:uppercase; color:var(--red); }
+    .timezone { font-size:12px; color:var(--muted); letter-spacing:.04em; }
+    .hero { display:flex; justify-content:space-between; align-items:end; gap:18px; padding:54px 0 34px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.18em; font-size:11px; color:var(--red); font-weight:700; margin:0 0 10px; }
+    h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(46px,8vw,88px); line-height:1; font-weight:400; letter-spacing:-.055em; margin:0; }
+    .year { color:var(--red); }
+    .subheading { margin:14px 0 0; color:var(--muted); font-size:14px; }
+    .controls { display:flex; align-items:center; gap:8px; padding-bottom:4px; white-space:nowrap; }
+    .controls a { display:inline-flex; align-items:center; justify-content:center; min-height:39px; text-decoration:none; border:1px solid #d9d7cc; border-radius:8px; background:var(--paper); color:var(--ink); font-size:13px; }
+    .controls a:hover, .controls a:focus-visible { border-color:var(--red); color:var(--red); }
+    .arrow { width:39px; font-size:22px!important; line-height:1; }
+    .today-link { padding:0 14px; font-weight:600; }
+    .calendar { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; border:1px solid var(--line); border-radius:13px; overflow:hidden; background:var(--paper); box-shadow:0 10px 35px #554c3810; }
+    th { height:51px; color:var(--muted); font-size:11px; font-weight:750; letter-spacing:.09em; text-transform:uppercase; background:#fbf9f3; }
+    th:last-child { color:var(--red); }
+    td { height:109px; vertical-align:top; padding:15px 15px 10px; border-top:1px solid var(--line); border-right:1px solid var(--line); }
+    td:last-child { border-right:0; }
+    td.empty { background:#faf8f2; }
+    .solar { display:inline-flex; align-items:center; justify-content:center; min-width:33px; height:33px; border-radius:50%; font-family:Georgia,"Times New Roman",serif; font-size:24px; line-height:1; }
+    td.today .solar { color:white; background:var(--red); font-size:20px; }
+    td.sunday:not(.today) .solar { color:var(--red); }
+    .lunar { display:block; margin-top:8px; color:var(--muted); font-size:12px; font-weight:500; }
+    .lunar.first { color:var(--red); font-weight:750; }
+    .tag { display:block; margin-top:7px; color:var(--red); font-size:11px; font-weight:650; line-height:1.2; }
+    .footer { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:12px; margin-top:20px; line-height:1.5; }
+    .legend { display:flex; align-items:center; gap:7px; }
+    .dot { background:var(--red); width:7px; height:7px; border-radius:50%; }
+    @media(max-width:600px) {
+      .shell { padding:27px 13px 40px; }
+      .masthead { padding:0 5px 15px; }
+      .hero { padding:34px 5px 25px; flex-wrap:wrap; align-items:end; }
+      h1 { font-size:clamp(43px,12vw,66px); }
+      .subheading { font-size:12px; margin-top:9px; }
+      .controls { margin-left:auto; }
+      .calendar { border-radius:10px; }
+      th { height:39px; font-size:10px; }
+      td { height:78px; padding:9px 4px 4px 8px; }
+      .solar { min-width:28px; height:28px; font-size:21px; }
+      td.today .solar { font-size:18px; }
+      .lunar { margin-top:5px; font-size:11px; }
+      .tag { font-size:9px; margin-top:4px; }
+      .footer { padding:0 4px; }
+    }
+    @media(max-width:370px) { .timezone { font-size:10px; } .tag { font-size:8px; } td { padding-left:5px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead"><div class="brand">Lịch âm Việt Nam</div><div class="timezone">Giờ Việt Nam · UTC+7</div></header>
+    <section class="hero" aria-label="Tháng đang xem">
+      <div>
+        <p class="eyebrow">Lịch tháng · Dương &amp; Âm</p>
+        <h1>Tháng {{.Month}} <span class="year">/ {{.Year}}</span></h1>
+        <p class="subheading">Ngày đầu tháng: {{.LunarStart.Day}}/{{.LunarStart.Month}} âm lịch{{if .LunarStart.Leap}} (tháng nhuận){{end}}</p>
+      </div>
+      <nav class="controls" aria-label="Chuyển tháng">
+        <a class="arrow" href="{{.Prev}}" aria-label="Tháng trước">‹</a>
+        <a class="today-link" href="{{.TodayURL}}">Hôm nay</a>
+        <a class="arrow" href="{{.Next}}" aria-label="Tháng sau">›</a>
+      </nav>
+    </section>
+    <table class="calendar" aria-label="Lịch tháng {{.Month}} năm {{.Year}}">
+      <thead><tr><th scope="col">T2</th><th scope="col">T3</th><th scope="col">T4</th><th scope="col">T5</th><th scope="col">T6</th><th scope="col">T7</th><th scope="col">CN</th></tr></thead>
+      <tbody>
+        {{range $index, $day := .Cells}}
+          {{if eq (mod7 $index) 0}}<tr>{{end}}
+          {{if eq $day.Solar 0}}<td class="empty" aria-hidden="true"></td>{{else}}
+          <td class="{{if $day.Today}}today {{end}}{{if eq (mod7 $index) 6}}sunday{{end}}" aria-label="Ngày {{$day.Solar}} dương lịch, ngày {{$day.Lunar.Day}} tháng {{$day.Lunar.Month}} âm lịch{{if $day.Lunar.Leap}} nhuận{{end}}">
+            <span class="solar">{{$day.Solar}}</span>
+            <span class="lunar {{if eq $day.Lunar.Day 1}}first{{end}}">{{$day.Lunar.Day}}/{{$day.Lunar.Month}}{{if $day.Lunar.Leap}} N{{end}}</span>
+            {{if $day.Special}}<span class="tag">{{$day.Special}}</span>{{end}}
+          </td>{{end}}
+          {{if eq (mod7 $index) 6}}</tr>{{end}}
+        {{end}}
+      </tbody>
+    </table>
+    <footer class="footer"><span class="legend"><span class="dot"></span> Màu đỏ: ngày đầu tháng âm</span><span>N = tháng nhuận · Múi giờ Việt Nam</span></footer>
+  </main>
+</body>
+</html>
