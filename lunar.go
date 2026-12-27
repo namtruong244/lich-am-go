@@ -79,8 +79,13 @@ func leapMonthOffset(month11 int) int {
 func solarToLunar(day, month, year int) LunarDate {
 	jd := julianDay(day, month, year)
 	k := int(math.Floor((float64(jd) - 2415021.076998695) / 29.530588853))
-	start := newMoonDay(k + 1)
-	if start > jd {
+	start := newMoonDay(k)
+	for start > jd {
+		k--
+		start = newMoonDay(k)
+	}
+	for newMoonDay(k+1) <= jd {
+		k++
 		start = newMoonDay(k)
 	}
 	month11 := lunarMonth11(year)

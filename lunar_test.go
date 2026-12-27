@@ -21,3 +21,12 @@ func TestSolarToLunar(t *testing.T) {
 		}
 	}
 }
+
+func TestLunarDayAtNewMoonBoundary(t *testing.T) {
+	for _, date := range [][3]int{{7, 5, 2054}, {9, 4, 2062}} {
+		got := solarToLunar(date[0], date[1], date[2])
+		if got.Day < 1 || got.Day > 30 {
+			t.Errorf("%v: invalid lunar day %+v", date, got)
+		}
+	}
+}
