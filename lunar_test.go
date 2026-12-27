@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"testing"
+	"time"
+)
 
 func TestSolarToLunar(t *testing.T) {
 	cases := []struct {
@@ -39,6 +42,20 @@ func TestMidAutumnLeapMonth(t *testing.T) {
 		got := solarToLunar(tc.day, tc.month, 1995)
 		if got.Day != 15 || got.Month != 8 || got.Leap != tc.leap {
 			t.Errorf("%d/%d/1995: got %+v", tc.day, tc.month, got)
+		}
+	}
+}
+
+func TestLunarRangeAllSupportedDates(t *testing.T) {
+	for year := 1900; year <= 2100; year++ {
+		for month := 1; month <= 12; month++ {
+			last := time.Date(year, time.Month(month)+1, 0, 0, 0, 0, 0, vietnamLocation).Day()
+			for day := 1; day <= last; day++ {
+				l := solarToLunar(day, month, year)
+				if l.Day < 1 || l.Day > 30 || l.Month < 1 || l.Month > 12 {
+					t.Fatalf("%d/%d/%d: %+v", day, month, year, l)
+				}
+			}
 		}
 	}
 }
