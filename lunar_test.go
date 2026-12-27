@@ -30,3 +30,15 @@ func TestLunarDayAtNewMoonBoundary(t *testing.T) {
 		}
 	}
 }
+
+func TestMidAutumnLeapMonth(t *testing.T) {
+	for _, tc := range []struct {
+		day, month int
+		leap       bool
+	}{{9, 9, false}, {8, 10, true}} {
+		got := solarToLunar(tc.day, tc.month, 1995)
+		if got.Day != 15 || got.Month != 8 || got.Leap != tc.leap {
+			t.Errorf("%d/%d/1995: got %+v", tc.day, tc.month, got)
+		}
+	}
+}

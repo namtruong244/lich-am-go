@@ -79,9 +79,9 @@ func calendarHandler(w http.ResponseWriter, r *http.Request) {
 	for day := 1; day <= last.Day(); day++ {
 		lunar := solarToLunar(day, month, year)
 		special := ""
-		if lunar.Day == 1 && lunar.Month == 1 {
+		if lunar.Day == 1 && lunar.Month == 1 && !lunar.Leap {
 			special = "Tết Nguyên Đán"
-		} else if lunar.Day == 15 && lunar.Month == 8 {
+		} else if lunar.Day == 15 && lunar.Month == 8 && !lunar.Leap {
 			special = "Trung Thu"
 		}
 		page.Cells = append(page.Cells, calendarDay{

@@ -33,3 +33,16 @@ func TestCalendarHandler(t *testing.T) {
 		}
 	}
 }
+
+func TestMidAutumnIsOnlyInRegularMonth(t *testing.T) {
+	for _, tc := range []struct {
+		path string
+		want bool
+	}{{"/?year=1995&month=9", true}, {"/?year=1995&month=10", false}} {
+		w := httptest.NewRecorder()
+		calendarHandler(w, httptest.NewRequest(http.MethodGet, tc.path, nil))
+		if got := strings.Contains(w.Body.String(), "Trung Thu"); got != tc.want {
+			t.Errorf("%s: Trung Thu present = %t, want %t", tc.path, got, tc.want)
+		}
+	}
+}
